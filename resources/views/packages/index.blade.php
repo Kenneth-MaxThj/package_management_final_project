@@ -6,7 +6,7 @@
         @if(auth()->user()->roles=='admin')
         <a href="/create" class="btn btn-danger">Add Package</a>
         @endif
-        <table class="table">
+        <table class="table table-striped">
             <thead>
                 <th>#</th>
                 <th>Belongs To</th>
@@ -17,7 +17,7 @@
             <tbody>
                 @foreach($packages as $package)
                 <tr>
-                    <td>{{$package->id}}</td>
+                    <th>{{$loop->iteration}}</th>
                     <td>{{$package->user_id}} - {{$package->user->name}}</td>
                     <td>{{$package->package_description}}</td>
                     <td>{{$package->status}}</td>

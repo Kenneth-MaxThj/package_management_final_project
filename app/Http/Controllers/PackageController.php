@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use App\Models\Package as PackageModel;
 use App\Models\Transaction as TransactionModel;
 use App\Models\User as UserModel;
@@ -56,14 +57,16 @@ class PackageController extends Controller
         $validated = $request->validate([
             'package_id' => 'required|exists:packages,id',
             'user_id' => 'required|exists:users,id',
-            'receive_code' => 'required|exists:packages,receive_code',
+            'receive_code' => [
+                'required', Rule::exists('packages', 'receive_code')->where('id',$request->package_id)
+            ],
         ]);
         TransactionModel::create([
             'package_id' => $validated['package_id'],
             'user_id' => $validated['user_id'],
         ]);
 
-        PackageModel::where('id', $validated['package_id'])->update(['status' => 'taken']);
+        PackageModel::where('id', $validated['package_id'])->update(['status' => 'Taken']);
         return redirect()->route('packages.index')->with('success','Package Received!');
     }
 }
