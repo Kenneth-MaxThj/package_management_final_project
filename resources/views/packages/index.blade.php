@@ -22,15 +22,18 @@
                     <td>{{$package->package_description}}</td>
                     <td>{{$package->status}}</td>
                     <td>
-                        @if(auth()->user()->roles=='admin')
-                        <form action="">
-                            @csrf
-                            <input type="hidden" name="package_id" value="{{$package->id}}">
-                            <input type="text" name="receive_code" id="receive_code" placeholder="Enter Code Here" required>
-                            <button type="submit" class="btn btn-danger">Verify</button>
-                        </form>
-                        @else
-                        <h4>{{$package->receive_code}}</h4>
+                        @if($package->status == 'Not yet picked up')
+                            @if(auth()->user()->roles=='admin')
+                                <form action="/process" method="post">
+                                    @csrf
+                                    <input type="hidden" name="package_id" value="{{$package->id}}">
+                                    <input type="hidden" name="user_id" value="{{$package->user->id}}">
+                                    <input type="text" name="receive_code" id="receive_code" placeholder="Enter Code Here" required>
+                                    <button type="submit" class="btn btn-danger">Verify</button>
+                                </form>
+                            @else
+                            <h4>{{$package->receive_code}}</h4>
+                            @endif
                         @endif
                     </td>
                 </tr>

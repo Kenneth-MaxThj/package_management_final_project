@@ -11,6 +11,7 @@ Route::get('/', function(){
 Route::get('/index', [PackageController::class, 'index'])->name('packages.index');
 Route::get('/create', [PackageController::class, 'create'])->name('packages.create');
 Route::post('/store', [PackageController::class, 'store'])->name('packages.store');
+Route::post('/process', [PackageController::class, 'process'])->name('packages.process');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
