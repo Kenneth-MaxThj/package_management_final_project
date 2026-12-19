@@ -30,7 +30,7 @@
                 <label for="">Courier</label>
                 <input type="text" name="courier" id="courier" class="form-control">
             </div>
-            <button type="submit">Submit Package</button>
+            <button type="submit" class="btn btn-success">Submit Package</button>
         </form>
     </div>
 

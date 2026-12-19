@@ -23,6 +23,39 @@ class PackageController extends Controller
         return view('packages.index', compact('packages'));
     }
 
+    public function history(){
+        if(Auth::user()->roles=='admin'){
+            $packages = TransactionModel::with(['user', 'package'])->latest()->paginate(10);
+        } else{
+            $packages = TransactionModel::where('user_id', Auth::id())->latest()->paginate(10);
+        }
+        return view('packages.history', compact('packages'));
+    }
+
+    public function edit($id){
+        if(Auth::user()->roles=='admin'){
+            $package = PackageModel::findOrFail($id);
+            return view('packages.edit', compact('package'));
+        }
+    }
+
+    public function update(Request $request){
+        if(Auth::user()->roles != 'admin'){
+            abort(403);
+        }
+        $validated = $request->validate([
+            'user_id' => 'required|exists:users,id',
+            'package_description' => 'required|string|max:255',
+            'courier' => 'required|string|max:255',
+        ]);
+        PackageModel::where('id', $request->package_id)->update([
+            'user_id' => $request->user_id,
+            'package_description' => $request->package_description,
+            'courier' => $request->courier,
+        ]);
+        return redirect('/index')->with('success','Package Updated Successfully!');
+    }
+
     public function create(){
         if(Auth::user()->roles != 'admin'){
             abort(403);
@@ -47,7 +80,7 @@ class PackageController extends Controller
             'status' => 'Not yet picked up',
             'receive_code' => $code,
         ]);
-        return redirect()->route('packages.index')->with('success','Package Registered Successfully!');
+        return redirect('/index')->with('success','Package Registered Successfully!');
     }
 
     public function process(Request $request){
@@ -68,5 +101,13 @@ class PackageController extends Controller
 
         PackageModel::where('id', $validated['package_id'])->update(['status' => 'Taken']);
         return redirect()->route('packages.index')->with('success','Package Received!');
+    }
+
+    public function delete($id){
+        if(Auth::user()->roles != 'admin'){
+            abort(403);
+        }
+        PackageModel::findOrFail($id)->delete();
+        return redirect('/index')->with('success','Package Removed Successfully!');
     }
 }

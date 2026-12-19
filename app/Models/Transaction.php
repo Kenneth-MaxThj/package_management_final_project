@@ -14,6 +14,6 @@ class Transaction extends Model
     }
 
     public function package(){
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Package::class);
     }
 }
