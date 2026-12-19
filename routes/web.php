@@ -3,9 +3,11 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PackageController as PackageController;
+use App\Http\Controllers\Auth\RegisteredUserController as RegisteredUserController;
 
-Route::get('/', function(){
-    return view('welcome');
+Route::middleware('guest')->group(function () {
+    Route::get('/', [RegisteredUserController::class, 'create'])
+        ->name('/');
 });
 
 Route::get('/index', [PackageController::class, 'index'])->name('packages.index');
